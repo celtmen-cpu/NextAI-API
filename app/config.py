@@ -71,6 +71,7 @@ class Settings:
     default_top_k: int
     default_repetition_penalty: float
     log_level: str
+    cors_origins: str
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -127,6 +128,7 @@ class Settings:
                 "DEFAULT_REPETITION_PENALTY", 1.1, minimum=0.1, maximum=3.0
             ),
             log_level=log_level,
+            cors_origins=_env("CORS_ORIGINS", "*") or "*",
         )
 
 

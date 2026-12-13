@@ -98,10 +98,13 @@ Toutes les valeurs ont un défaut. Copiez `.env.example` vers `.env` et modifiez
 | `DEFAULT_TOP_K` | `50` | top-k par défaut. |
 | `DEFAULT_REPETITION_PENALTY` | `1.1` | Pénalité de répétition par défaut. |
 | `LOG_LEVEL` | `INFO` | Niveau de log du serveur. |
+| `CORS_ORIGINS` | `*` | Origines navigateur autorisées, séparées par des virgules. |
 
 `MAX_INPUT_TOKENS + MAX_NEW_TOKENS_LIMIT` ne doit pas dépasser 8192, la taille de contexte du modèle. Le serveur refuse de démarrer avec une configuration invalide.
 
 Aucune clé API n'est requise. Pour un accès public, placez le serveur derrière un reverse proxy avec HTTPS et authentification.
+
+Par défaut, `CORS_ORIGINS=*` autorise une interface web servie depuis une autre adresse à appeler l'API. Pour restreindre l'accès, utilisez par exemple `CORS_ORIGINS=https://chat.example.com`.
 
 ## Démarrage
 
